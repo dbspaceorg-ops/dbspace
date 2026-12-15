@@ -1,0 +1,62 @@
+{
+  "name": "@dbspacelibrary/js",
+  "version": "0.1.1",
+  "description": "Official JavaScript/TypeScript client for DBSpace PostgreSQL databases",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "keywords": [
+    "dbspace",
+    "dbspacelibrary",
+    "postgresql",
+    "postgres",
+    "database",
+    "client",
+    "typescript",
+    "nodejs",
+    "nextjs",
+    "sql"
+  ],
+  "author": "DBSpace",
+  "license": "MIT",
+  "homepage": "https://www.npmjs.com/package/@dbspacelibrary/js",
+  "bugs": {
+    "url": "https://github.com/dbspaceorg-ops/dbspace/issues"
+  },
+  "dependencies": {
+    "postgres": "^3.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dbspaceorg-ops/dbspace.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
